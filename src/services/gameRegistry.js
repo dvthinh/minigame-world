@@ -1,6 +1,7 @@
 import BubbleShooter from '../games/bubble-shooter/BubbleShooter.jsx';
 import BlockPuzzle from '../games/block-puzzle/BlockPuzzle.jsx';
 import Game2048 from '../games/game-2048/Game2048.jsx';
+import GManToilet from '../games/gman-toilet/GManToilet.jsx';
 
 const BUBBLE_SHOOTER_THUMB =
   'data:image/svg+xml;utf8,' +
@@ -158,6 +159,70 @@ const GAME_2048_THUMB =
   </g>
 </svg>`);
 
+const GMAN_TOILET_THUMB =
+  'data:image/svg+xml;utf8,' +
+  encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#070b18"/>
+      <stop offset="65%" stop-color="#131c3d"/>
+      <stop offset="100%" stop-color="#24164a"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="ceramic" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="380" fill="url(#sky)"/>
+  <!-- City skyline -->
+  <rect x="20" y="250" width="75" height="130" fill="#0f172a"/><rect x="115" y="220" width="90" height="160" fill="#152042"/><rect x="230" y="260" width="80" height="120" fill="#0f172a"/><rect x="340" y="210" width="95" height="170" fill="#152042"/><rect x="465" y="245" width="85" height="135" fill="#0f172a"/><rect x="560" y="225" width="70" height="155" fill="#152042"/>
+  <!-- Giant Golden Eye Laser Beam -->
+  <polygon points="215,152 630,115 630,192 215,168" fill="url(#beam)" opacity="0.65"/>
+  <rect x="215" y="154" width="410" height="12" rx="6" fill="#fef08a"/>
+  <!-- Jetpack Flame -->
+  <polygon points="105,212 40,224 105,238" fill="#22d3ee"/>
+  <polygon points="105,218 68,225 105,232" fill="#ffffff"/>
+  <!-- G-Man Toilet -->
+  <g transform="translate(165,200)">
+    <rect x="-58" y="-32" width="32" height="62" rx="8" fill="url(#ceramic)" stroke="#475569" stroke-width="3"/>
+    <rect x="-62" y="-38" width="40" height="10" rx="4" fill="#fff" stroke="#475569" stroke-width="3"/>
+    <path d="M -28 2 L 50 2 Q 52 44 16 48 L 24 62 L -32 62 L -22 44 Q -32 28 -28 2 Z" fill="url(#ceramic)" stroke="#475569" stroke-width="3"/>
+    <rect x="-32" y="-4" width="86" height="12" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+    <!-- Suit Collar & Tie -->
+    <rect x="-10" y="-14" width="42" height="14" rx="5" fill="#1e293b"/>
+    <polygon points="4,-14 18,-14 11,-2" fill="#f8fafc"/>
+    <rect x="9" y="-12" width="5" height="10" fill="#6366f1"/>
+    <!-- G-Man Head -->
+    <ellipse cx="14" cy="-42" rx="28" ry="31" fill="#f5cca8" stroke="#7c4a2d" stroke-width="2.5"/>
+    <path d="M -14 -48 Q -12 -78 20 -74 Q 44 -70 38 -50 Q 22 -58 0 -55 Z" fill="#1e293b"/>
+    <line x1="6" y1="-52" x2="21" y2="-48" stroke="#0f172a" stroke-width="4"/>
+    <line x1="25" y1="-48" x2="38" y2="-52" stroke="#0f172a" stroke-width="4"/>
+    <!-- Glowing Golden Eyes -->
+    <ellipse cx="18" cy="-42" rx="7" ry="5" fill="#fef08a"/>
+    <ellipse cx="34" cy="-42" rx="7" ry="5" fill="#fef08a"/>
+    <path d="M 12 -25 Q 24 -20 34 -28" fill="none" stroke="#7c2d12" stroke-width="3"/>
+  </g>
+  <!-- TV-Man Boss on Right -->
+  <g transform="translate(510,165)">
+    <line x1="-18" y1="-42" x2="-36" y2="-66" stroke="#c084fc" stroke-width="5"/>
+    <line x1="18" y1="-42" x2="36" y2="-66" stroke="#c084fc" stroke-width="5"/>
+    <rect x="-56" y="-44" width="112" height="76" rx="14" fill="#2e1065" stroke="#a855f7" stroke-width="4"/>
+    <rect x="-44" y="-32" width="88" height="52" rx="8" fill="#7e22ce"/>
+    <text x="0" y="2" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="28" font-weight="800">&gt;:(</text>
+  </g>
+  <!-- Cameraman -->
+  <g transform="translate(415,275)">
+    <rect x="-24" y="-22" width="46" height="30" rx="7" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/>
+    <circle cx="-14" cy="-7" r="10" fill="#0f172a"/>
+    <circle cx="-14" cy="-7" r="4" fill="#ef4444"/>
+  </g>
+</svg>`);
+
 /**
  * Centralized Game Registry.
  * Adding a new game only requires creating its module under src/games/<id>/
@@ -257,6 +322,37 @@ const REGISTERED_GAMES = [
       { key: 'Arrows / WASD', action: 'Slide All Tiles' },
       { key: 'Swipe / Buttons', action: 'Touch & Click Slide' },
       { key: 'U / Z', action: 'Undo Last Move' },
+      { key: 'P / R', action: 'Pause / Restart' },
+    ],
+  },
+  {
+    id: 'gman-toilet',
+    name: 'G-Man Toilet',
+    localName: 'G-Man Toilet: Bắn Laser',
+    tagline: 'Fly G-Man Toilet, blast eye-lasers at Cameramen & TV-Bosses, and fire the Hyper Beam!',
+    description:
+      'Pilot the legendary jetpack-powered G-Man Toilet across a neon night city! Auto-fire golden eye lasers to flush waves of Cameramen, bass-blasting Speakermen, and giant TV-Man Bosses. Grab Golden Plunger shields and Triple Laser rolls, charge your Flush Energy to 100%, and unleash the screen-clearing G-Man Hyper Beam!',
+    thumbnail: GMAN_TOILET_THUMB,
+    category: 'Arcade',
+    difficulty: 'Medium',
+    featured: true,
+    popular: true,
+    addedAt: '2026-12-24',
+    accent: 'from-yellow-400 via-amber-500 to-purple-500',
+    badgeColor: 'text-yellow-300 bg-yellow-500/15 border-yellow-500/30',
+    component: GManToilet,
+    instructions: [
+      'Fly G-Man Toilet around the screen using Arrow keys, WASD, or by dragging directly on the canvas.',
+      'Golden eye lasers fire automatically — line up your shots to flush Cameramen and Speakermen!',
+      'Dodge red camera flashes, cyan soundwaves, and purple TV-Man Boss attacks (you have 3 hearts).',
+      'Collect glowing drops: SHD (Golden Plunger Shield), 3X (Triple Laser Roll), and ⚡ (+45% Beam Charge).',
+      'When the Hyper Beam bar hits 100%, press Space (or tap the glowing button) to vaporize everything in front of you!',
+      'Defeat waves to trigger hilarious TV-Man Boss showdowns and chase a massive high score.',
+    ],
+    controls: [
+      { key: 'Arrows / WASD', action: 'Fly G-Man Toilet' },
+      { key: 'Mouse / Touch Drag', action: 'Smooth Pilot Follow' },
+      { key: 'Space / E / Button', action: 'Fire G-Man Hyper Beam (100%)' },
       { key: 'P / R', action: 'Pause / Restart' },
     ],
   },

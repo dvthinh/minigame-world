@@ -71,6 +71,27 @@ export default function ScoreBoard({ score = 0, bestScore = 0, metrics = {}, gam
             </p>
           </div>
         </>
+      ) : gameId === 'gman-toilet' ? (
+        <>
+          <div className="rounded-xl border border-slate-800 bg-arcade-900/90 px-3.5 py-2.5">
+            <div className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <Layers className="h-3.5 w-3.5 text-yellow-400" />
+              <span>Wave</span>
+            </div>
+            <p className="mt-0.5 font-display text-xl font-extrabold text-yellow-300 sm:text-2xl">
+              {metrics.wave ?? 1}
+            </p>
+          </div>
+          <div className="rounded-xl border border-slate-800 bg-arcade-900/90 px-3.5 py-2.5">
+            <div className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <Flame className="h-3.5 w-3.5 text-rose-400" />
+              <span>Flushed</span>
+            </div>
+            <p className="mt-0.5 font-display text-xl font-extrabold text-rose-300 sm:text-2xl">
+              {metrics.defeated ?? 0}
+            </p>
+          </div>
+        </>
       ) : (
         <>
           <div className="rounded-xl border border-slate-800 bg-arcade-900/90 px-3.5 py-2.5">

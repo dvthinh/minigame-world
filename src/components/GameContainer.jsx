@@ -63,6 +63,25 @@ export default function GameContainer({ game, autoStart = true }) {
     return () => document.removeEventListener('fullscreenchange', handleFsChange);
   }, []);
 
+  // Prevent Space / Arrow keys from accidentally scrolling the viewport while playing
+  useEffect(() => {
+    if (!started) return undefined;
+    const blockGameKeyScroll = (e) => {
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      const isSpace =
+        e.code === 'Space' || e.key === ' ' || e.key === 'Spacebar' || e.keyCode === 32;
+      if (isSpace) {
+        e.preventDefault();
+      }
+    };
+    window.addEventListener('keydown', blockGameKeyScroll, { capture: true, passive: false });
+    window.addEventListener('keypress', blockGameKeyScroll, { capture: true, passive: false });
+    return () => {
+      window.removeEventListener('keydown', blockGameKeyScroll, { capture: true });
+      window.removeEventListener('keypress', blockGameKeyScroll, { capture: true });
+    };
+  }, [started]);
+
   const handleScoreChange = useCallback(
     (nextScore) => {
       setScore(nextScore);

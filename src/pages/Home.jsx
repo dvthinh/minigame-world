@@ -112,6 +112,13 @@ export default function Home() {
                 <Play className="h-4 w-4 text-amber-300" />
                 Play 2048
               </Link>
+              <Link
+                to="/game/gman-toilet?play=1"
+                className="inline-flex items-center gap-2 rounded-2xl border border-yellow-400/40 bg-yellow-500/10 px-5 py-3 text-sm font-bold text-yellow-200 transition-all hover:border-yellow-300/70 hover:bg-yellow-500/20"
+              >
+                <Play className="h-4 w-4 text-yellow-300" />
+                G-Man Toilet
+              </Link>
             </div>
           </div>
 
@@ -290,7 +297,7 @@ export default function Home() {
                 {featuredGames.length} playable now
               </span>
             </div>
-            <div className="mt-5 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4">
               {featuredGames.map((game) => (
                 <GameCard
                   key={`featured-${game.id}`}

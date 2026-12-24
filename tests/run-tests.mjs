@@ -49,6 +49,12 @@ import {
 } from '../src/games/game-2048/board.js';
 import { Game2048Engine } from '../src/games/game-2048/engine.js';
 
+import {
+  clampPlayerPosition,
+  createEnemy,
+} from '../src/games/gman-toilet/entities.js';
+import { GManToiletEngine } from '../src/games/gman-toilet/engine.js';
+
 let passed = 0;
 let failed = 0;
 
@@ -379,6 +385,71 @@ test('2048 engine triggers 2048 win banner, supports Undo, and detects Game Over
   engine.board = trap.map((row) => row.map((v) => (v ? createTile(v) : null)));
   // Sliding right shifts row 3 -> [spawn(2|4), 16, 32, 8], leaving zero adjacent matches
   engine.move('right');
+  assert.equal(engine.status, 'gameover');
+  assert.equal(gameOverCalled, true);
+});
+
+console.log('\n=== G-Man Toilet Engine Tests ===');
+
+test('G-Man Toilet clamps player movement within safe playfield bounds', () => {
+  const topLeft = clampPlayerPosition(-100, -50);
+  const bottomRight = clampPlayerPosition(999, 999);
+  assert.ok(topLeft.x > 0 && topLeft.y >= 46);
+  assert.ok(bottomRight.x <= 420 && bottomRight.y < 440);
+});
+
+test('G-Man Toilet eye lasers defeat Cameraman, award score, and charge Hyper Beam', () => {
+  const engine = new GManToiletEngine();
+  engine.enemies = [];
+  const cam = createEnemy('cameraman', 1, engine.player.y - 10);
+  cam.x = engine.player.x + 110;
+  cam.hp = 1;
+  engine.enemies.push(cam);
+
+  const initialCharge = engine.beamCharge;
+  engine.firePlayerLaser();
+  for (let i = 0; i < 12; i += 1) {
+    engine.update(0.04);
+  }
+  assert.equal(engine.defeated, 1);
+  assert.ok(engine.score >= 100);
+  assert.ok(engine.beamCharge > initialCharge);
+});
+
+test('Golden Plunger shield absorbs hit, Hyper Beam clears enemies, and 0 HP triggers Game Over', () => {
+  let gameOverCalled = false;
+  const engine = new GManToiletEngine({
+    onGameOver: () => {
+      gameOverCalled = true;
+    },
+  });
+
+  // Shield absorbs hit without reducing HP
+  engine.player.shield = true;
+  engine.damagePlayer();
+  assert.equal(engine.player.shield, false);
+  assert.equal(engine.player.hp, 3);
+
+  // Hyper Beam triggers at 100% and melts enemy in front of G-Man
+  engine.beamCharge = 100;
+  engine.enemies = [createEnemy('speakerman', 1, engine.player.y - 8)];
+  engine.enemies[0].x = engine.player.x + 150;
+  engine.enemies[0].hp = 1;
+  assert.equal(engine.triggerHyperBeam(), true);
+  assert.equal(engine.beamCharge, 0);
+  for (let i = 0; i < 6; i += 1) {
+    engine.update(0.04);
+  }
+  assert.equal(engine.defeated, 1);
+
+  // Taking 3 unshielded hits triggers Game Over
+  engine.player.invulnTimer = 0;
+  engine.damagePlayer();
+  engine.player.invulnTimer = 0;
+  engine.damagePlayer();
+  engine.player.invulnTimer = 0;
+  engine.damagePlayer();
+  assert.equal(engine.player.hp, 0);
   assert.equal(engine.status, 'gameover');
   assert.equal(gameOverCalled, true);
 });

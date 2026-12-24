@@ -26,6 +26,12 @@
 - Includes 1-step **Undo** (`U` / `Z` or on-screen button), automatic best-score saving, and full-board no-move game-over detection.
 - **Controls:** Arrow keys / `WASD`, touch/mouse swipes on the canvas, or on-screen directional buttons; `U` / `Z` Undo, `P` Pause, `R` Restart.
 
+### 4. G-Man Toilet (`G-Man Toilet: Bắn Laser`)
+- Hilarious side-scrolling neon arcade jetpack shooter starring a cartoon **G-Man Toilet** firing golden eye lasers!
+- Battle waves of **Cameramen**, bass-blasting **Speakermen**, and giant **TV-Man Bosses** across a parallax night skyline.
+- Grab **Golden Plunger Shield**, **Triple Laser Roll**, and **Flush Charge** power-ups, and unleash the screen-clearing **G-Man Hyper Beam** at 100% charge!
+- **Controls:** Arrow keys / `WASD` or Mouse/Touch drag to fly, Auto-Fire eye lasers, `Space` / `E` / button for Hyper Beam, `P` Pause, `R` Restart.
+
 ---
 
 ## Features
